@@ -1,27 +1,60 @@
 import java.util.*;
 
 class Student {
-    int id;
-    String name;
-    double marks;
+    private int id;
+    private String name;
+    private double marks;
 
-    Student(int id, String name, double marks) {
+    public Student(int id, String name, double marks) {
         this.id = id;
         this.name = name;
         this.marks = marks;
     }
 
-    void display() {
+    public int getId() {
+        return id;
+    }
+
+    public void setMarks(double marks) {
+        this.marks = marks;
+    }
+
+    public void display() {
         System.out.println("ID: " + id + ", Name: " + name + ", Marks: " + marks);
+    }
+}
+
+class StudentManager {
+    private ArrayList<Student> students = new ArrayList<>();
+
+    public void addStudent(Student s) {
+        students.add(s);
+        System.out.println("Student Added Successfully!");
+    }
+
+    public void viewStudents() {
+        if (students.isEmpty()) {
+            System.out.println("No students found.");
+        } else {
+            for (Student s : students) {
+                s.display();
+            }
+        }
+    }
+
+    public void deleteStudent(int id) {
+        students.removeIf(s -> s.getId() == id);
+        System.out.println("Student Deleted (if ID existed).");
     }
 }
 
 public class StudentManagementSystem {
 
-    static ArrayList<Student> students = new ArrayList<>();
-    static Scanner sc = new Scanner(System.in);
-
     public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        StudentManager manager = new StudentManager();
+
         int choice;
 
         do {
@@ -36,54 +69,40 @@ public class StudentManagementSystem {
 
             switch (choice) {
                 case 1:
-                    addStudent();
+                    System.out.print("Enter ID: ");
+                    int id = sc.nextInt();
+                    sc.nextLine();
+
+                    System.out.print("Enter Name: ");
+                    String name = sc.nextLine();
+
+                    System.out.print("Enter Marks: ");
+                    double marks = sc.nextDouble();
+
+                    Student s = new Student(id, name, marks);
+                    manager.addStudent(s);
                     break;
+
                 case 2:
-                    viewStudents();
+                    manager.viewStudents();
                     break;
+
                 case 3:
-                    deleteStudent();
+                    System.out.print("Enter ID to delete: ");
+                    int deleteId = sc.nextInt();
+                    manager.deleteStudent(deleteId);
                     break;
+
                 case 4:
                     System.out.println("Exiting...");
                     break;
+
                 default:
                     System.out.println("Invalid choice!");
             }
 
         } while (choice != 4);
-    }
 
-    static void addStudent() {
-        System.out.print("Enter ID: ");
-        int id = sc.nextInt();
-        sc.nextLine(); // consume newline
-
-        System.out.print("Enter Name: ");
-        String name = sc.nextLine();
-
-        System.out.print("Enter Marks: ");
-        double marks = sc.nextDouble();
-
-        students.add(new Student(id, name, marks));
-        System.out.println("Student Added Successfully!");
-    }
-
-    static void viewStudents() {
-        if (students.isEmpty()) {
-            System.out.println("No students found.");
-        } else {
-            for (Student s : students) {
-                s.display();
-            }
-        }
-    }
-
-    static void deleteStudent() {
-        System.out.print("Enter ID to delete: ");
-        int id = sc.nextInt();
-
-        students.removeIf(s -> s.id == id);
-        System.out.println("Student Deleted (if ID existed).");
+        sc.close();
     }
 }
