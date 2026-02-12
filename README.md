@@ -1,13 +1,25 @@
 import java.util.*;
 
-class Student {
-    private int id;
-    private String name;
+class Person {
+    protected int id;
+    protected String name;
+
+    public Person(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+
+    public void display() {
+        System.out.println("ID: " + id + ", Name: " + name);
+    }
+}
+
+class Student extends Person {
+
     private double marks;
 
     public Student(int id, String name, double marks) {
-        this.id = id;
-        this.name = name;
+        super(id, name); 
         this.marks = marks;
     }
 
@@ -15,16 +27,14 @@ class Student {
         return id;
     }
 
-    public void setMarks(double marks) {
-        this.marks = marks;
-    }
-
+    @Override
     public void display() {
         System.out.println("ID: " + id + ", Name: " + name + ", Marks: " + marks);
     }
 }
 
 class StudentManager {
+
     private ArrayList<Student> students = new ArrayList<>();
 
     public void addStudent(Student s) {
@@ -37,7 +47,7 @@ class StudentManager {
             System.out.println("No students found.");
         } else {
             for (Student s : students) {
-                s.display();
+                s.display();   
             }
         }
     }
@@ -47,6 +57,8 @@ class StudentManager {
         System.out.println("Student Deleted (if ID existed).");
     }
 }
+
+
 
 public class StudentManagementSystem {
 
@@ -68,6 +80,7 @@ public class StudentManagementSystem {
             choice = sc.nextInt();
 
             switch (choice) {
+
                 case 1:
                     System.out.print("Enter ID: ");
                     int id = sc.nextInt();
